@@ -292,7 +292,7 @@ class Vasicek:
         increments = np.matrix(np.zeros((self.d, self.N)))
         noise = np.matrix(np.zeros((self.d, self.N)))
         for i in range(0, self.N-1):
-            increments[:, i+1] = sigma_inv @ (self.r[:, i] - self.r[:, i+1] + self.theta @ (self.b-self.r[:, i])*self.delta_t)
+            increments[:, i+1] = sigma_inv @ (self.r[:, i+1] - self.r[:, i] - self.theta @ (self.b-self.r[:, i])*self.delta_t)
             noise[:, i+1] = sigma_inv @ (self.r[:, i+1] - self.r[:, i+1] - 
                                          self.theta @ (self.b-self.r[:, i])*self.delta_t) + noise[:, i]
             
